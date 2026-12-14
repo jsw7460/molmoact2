@@ -467,6 +467,35 @@ def build_molmoact2_yam_single_metal_insert_hitl_smoke() -> Tuple[List[RawMixtur
     )
 
 
+def build_molmoact2_yam_dual_rolling_mill() -> Tuple[List[RawMixtureEntry], Dict[str, Dict[str, object]]]:
+    """LinearBot bimanual YAM, tongs pushing a metal sample into the rolling mill.
+
+    Arms on the Pi, three D405s (top, left wrist, right wrist) on the Thor,
+    recorded with yam-abc-reproduce and converted to LeRobot v3. State/action
+    are the two arms only, 14-D in the public bimanual order (left 6 joints +
+    gripper, then right); the converter drops the base and rail. Camera keys
+    carry the recorder's ``_rgb`` suffix. Own tag so these norm stats never
+    mix with the public bimanual set; setup/control text matches it.
+    """
+    return build_single_lerobot_mixture(
+        name="yam_dual_rolling_mill",
+        tag="yam_dual_linearbot",
+        repo_ids=["lerobot:UWMad-LabAutomation/rolling_mill_v0"],
+        action_key="action",
+        state_keys=["observation.state"],
+        camera_keys=[
+            "observation.images.top_rgb",
+            "observation.images.left_rgb",
+            "observation.images.right_rgb",
+        ],
+        normalize_gripper=False,
+        setup_type="bimanual yam robotic arms in molmoact2",
+        control_mode="absolute joint pose",
+        action_horizon=30,
+        n_action_steps=30,
+    )
+
+
 def build_molmoact2_so100_so101() -> Tuple[List[RawMixtureEntry], Dict[str, Dict[str, object]]]:
     return build_single_lerobot_mixture(
         name="so100_so101",
@@ -492,5 +521,6 @@ MOLMOACT2_LEROBOT_MIXTURES: Dict[str, MixtureBuilder] = {
     "yam_single_cube": build_molmoact2_yam_single_cube,
     "yam_single_metal_insert": build_molmoact2_yam_single_metal_insert,
     "yam_single_metal_insert_hitl_smoke": build_molmoact2_yam_single_metal_insert_hitl_smoke,
+    "yam_dual_rolling_mill": build_molmoact2_yam_dual_rolling_mill,
     "so100_so101": build_molmoact2_so100_so101,
 }
