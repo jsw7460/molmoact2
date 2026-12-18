@@ -496,6 +496,30 @@ def build_molmoact2_yam_dual_rolling_mill() -> Tuple[List[RawMixtureEntry], Dict
     )
 
 
+def build_molmoact2_yam_dual_rolling_mill_v1() -> Tuple[List[RawMixtureEntry], Dict[str, Dict[str, object]]]:
+    """``yam_dual_rolling_mill`` on rolling_mill_v1: the 24 v0 episodes plus
+    34 from a second session (58 in all) recorded at three rail heights.
+    Same keys, tag and text as v0.
+    """
+    return build_single_lerobot_mixture(
+        name="yam_dual_rolling_mill_v1",
+        tag="yam_dual_linearbot",
+        repo_ids=["lerobot:UWMad-LabAutomation/rolling_mill_v1"],
+        action_key="action",
+        state_keys=["observation.state"],
+        camera_keys=[
+            "observation.images.top_rgb",
+            "observation.images.left_rgb",
+            "observation.images.right_rgb",
+        ],
+        normalize_gripper=False,
+        setup_type="bimanual yam robotic arms in molmoact2",
+        control_mode="absolute joint pose",
+        action_horizon=30,
+        n_action_steps=30,
+    )
+
+
 def build_molmoact2_so100_so101() -> Tuple[List[RawMixtureEntry], Dict[str, Dict[str, object]]]:
     return build_single_lerobot_mixture(
         name="so100_so101",
@@ -522,5 +546,6 @@ MOLMOACT2_LEROBOT_MIXTURES: Dict[str, MixtureBuilder] = {
     "yam_single_metal_insert": build_molmoact2_yam_single_metal_insert,
     "yam_single_metal_insert_hitl_smoke": build_molmoact2_yam_single_metal_insert_hitl_smoke,
     "yam_dual_rolling_mill": build_molmoact2_yam_dual_rolling_mill,
+    "yam_dual_rolling_mill_v1": build_molmoact2_yam_dual_rolling_mill_v1,
     "so100_so101": build_molmoact2_so100_so101,
 }
